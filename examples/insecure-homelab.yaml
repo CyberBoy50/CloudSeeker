@@ -1,0 +1,37 @@
+# CloudSeeker example config — insecure simulation (for learning)
+# Authorized use only — audit only environments you own or have written
+# permission to audit.
+name: insecure-homelab
+provider: digitalocean
+inbound_rules:
+  - port: 22
+    protocol: tcp
+    source: 0.0.0.0/0
+  - port: 80
+    protocol: tcp
+    source: 0.0.0.0/0
+  - port: 443
+    protocol: tcp
+    source: 0.0.0.0/0
+ssh_exposed: true
+ztna:
+  enabled: false
+vpn:
+  enabled: true
+  type: ssl-vpn-appliance
+secrets:
+  manager: null
+  hardcoded:
+    - "AKIAIOSFODNN7EXAMPLE"
+cost:
+  monthly_estimate_usd: 45
+  ceiling_usd: 30
+  gate_enabled: false
+mfa_required: false
+logging_enabled: false
+backups_enabled: false
+firewall_default_deny: false
+iac_managed: false
+storage_public: true
+tls_enforced: false
+per_resource_access: false

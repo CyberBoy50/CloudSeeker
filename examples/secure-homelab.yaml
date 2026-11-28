@@ -1,0 +1,27 @@
+# CloudSeeker example config — secure simulation
+# Authorized use only — audit only environments you own or have written
+# permission to audit.
+name: secure-homelab
+provider: digitalocean
+inbound_rules: []
+ssh_exposed: false
+ztna:
+  enabled: true
+  provider: twingate
+vpn:
+  enabled: false
+secrets:
+  manager: doppler
+  hardcoded: []
+cost:
+  monthly_estimate_usd: 12
+  ceiling_usd: 30
+  gate_enabled: true
+mfa_required: true
+logging_enabled: true
+backups_enabled: true
+firewall_default_deny: true
+iac_managed: true
+storage_public: false
+tls_enforced: true
+per_resource_access: true

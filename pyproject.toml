@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloudseeker"
+version = "1.0.0"
+description = "Cloud homelab security-posture auditor (zero-trust checks, local simulation, Terraform/OpenTofu plan audit)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "CyberBoy50" }]
+requires-python = ">=3.9"
+
+[project.scripts]
+cloudseeker = "cloudseeker.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cloudseeker*"]
